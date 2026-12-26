@@ -282,6 +282,7 @@ th{background:#f9fafb;font-weight:600}
 .summary-box{background:linear-gradient(135deg,#f0f4ff,#faf5ff);padding:1.5rem;border-radius:12px;margin:1.5rem 0}
 .summary-box h3{margin:0 0 .5rem;color:var(--accent)}
 .golden{font-size:1.25rem;font-weight:600;color:var(--accent);text-align:center;padding:2rem 1rem;border-top:2px solid var(--accent);border-bottom:2px solid var(--accent);margin:2.5rem 0;line-height:1.5}
+svg foreignObject{line-height:normal}
 @media(max-width:600px){body{font-size:16px;padding:1.2rem 1rem}h1{font-size:1.5rem}}
 </style>
 <!-- KaTeX -->
@@ -304,6 +305,8 @@ th{background:#f9fafb;font-weight:600}
 - Wrong: `$H^\I$` (`\I` is undefined), or `$H^I$` inside a `<pre>` tag
 
 **Wrap Mermaid diagrams in `<pre class="mermaid">...</pre>`, with node text in double quotes.**
+
+If the article must work without internet access or in a viewer that blocks external scripts, render the diagram beforehand and embed the finished SVG instead. Keep the `svg foreignObject` rule from the template; without it the page's line height cuts off label text.
 
 ---
 
